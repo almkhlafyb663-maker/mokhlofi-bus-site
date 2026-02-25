@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجوزات المخلافي الذكي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header-image"><img src="bus.jpg.jpg" alt="صورة الباص"></div>
+        <div class="container">
+            <header class="driver-info">
+                <div class="profile-box">
+                    <img id="driverImage" src="soltan.jpg" alt="السائق">
+                    <h2 id="driverNameLabel">السائق: سلطان</h2>
+                </div>
+            </header>
+
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اختر السائق:</label>
+                        <select id="driver" name="driver" onchange="changeDriver()">
+                            <option value="سلطان">سلطان</option>
+                            <option value="وسام">وسام</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الاتجاه:</label>
+                        <select id="direction" name="direction" required onchange="updateSeatUI()">
+                            <option value="دخول المدينة">دخول المدينة 🏙️</option>
+                            <option value="خروج الريف">خروج الريف 🌳</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الخدمة:</label>
+                    <select id="serviceType" name="serviceType" onchange="toggleFields()">
+                        <option value="seat">حجز مقاعد</option>
+                        <option value="parcel">إرسال طرد</option>
+                    </select>
+                </div>
+
+                <div id="seatSection">
+                    <input type="text" id="passengerName" name="passengerName" placeholder="اسم الراكب">
+                    <input type="tel" id="passengerPhone" name="passengerPhone" placeholder="رقم هاتف الراكب">
+
+                    <div class="section-title">إختصارات الحجز السريع</div>
+                    <div class="shortcut-grid">
+                        <button type="button" class="btn-s" onclick="selectSection('f')">حجز الأمام</button>
+                        <button type="button" class="btn-s" onclick="selectSection('m')">حجز الوسط</button>
+                        <button type="button" class="btn-s" onclick="selectSection('b')">حجز الخلف</button>
+                        <button type="button" class="btn-s btn-full" onclick="selectAllBus()">حجز الباص بالكامل</button>
+                    </div>
+
+                    <div class="section-title">اختر عدد المقاعد المطلوبة</div>
+                    <div class="seats-grid">
+                        <label class="seat-card"><input type="checkbox" name="seat" value="f1"> الأمام ( حجز مقعد 1)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="f2"> الأمام ( حجز مقعدين 2)</label>
+                        
+                        <label class="seat-card"><input type="checkbox" name="seat" value="m1"> الوسط (حجز مقعد 1)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="m2"> الوسط (حجز مقعدين 2)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="m3"> الوسط (حجز 3 مقاعد)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="m4"> الوسط (حجز 4 مقاعد)</label>
+
+                        <label class="seat-card"><input type="checkbox" name="seat" value="b1"> الخلف (حجز مقعد 1)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="b2"> الخلف (حجز مقعدين 2)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="b3"> الخلف (حجز 3 مقاعد)</label>
+                        <label class="seat-card"><input type="checkbox" name="seat" value="b4"> الخلف (حجز 4 مقاعد)</label>
+                    </div>
+                </div>
+
+                <div id="parcelFields" style="display:none;">
+                    <div class="section-title">بيانات الطرد</div>
+                    <input type="text" id="senderName" name="senderName" placeholder="اسم المرسل">
+                    <input type="tel" id="senderPhone" name="senderPhone" placeholder="رقم المرسل">
+                    <input type="text" id="receiverName" name="receiverName" placeholder="اسم المستلم">
+                    <input type="tel" id="receiverPhone" name="receiverPhone" placeholder="رقم المستلم">
+                    <textarea id="parcelDesc" name="description" placeholder="محتوى الطرد"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="confirm-btn">تأكيد الطلب عبر واتساب</button>
+            </form>
+            <footer class="dev-footer"><p>تصميم: <span>م. عبدالسلام المخلافي</span></p></footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
